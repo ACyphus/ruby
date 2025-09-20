@@ -1,0 +1,11 @@
+require 'minitest/autorun'
+require_relative 'reverser'
+
+class ReverserTest < Minitest::Test
+<% json["cases"].each do |cases| %>
+  def test_<%= underscore(cases["description"]) %>
+    <%= skip? %>
+    assert_equal "<%= cases["expected"] %>", Reverser.reverse("<%= cases["input"]["value"] %>")
+  end
+<% end %>
+end
