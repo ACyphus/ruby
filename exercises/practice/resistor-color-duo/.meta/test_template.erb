@@ -5,7 +5,9 @@ class ResistorColorDuoTest < Minitest::Test
 <% json["cases"].each do |cases| %>
   def test_<%= underscore(cases["description"]) %>
     <%= skip? %>
-    assert_equal <%= cases["expected"] %>, ResistorColorDuo.value(<%= cases["input"]["colors"] %>)
+    actual = ResistorColorDuo.value(<%= cases["input"]["colors"] %>)
+    expected = <%= cases["expected"] %>
+    assert_equal expected, actual
   end
 <% end %>
 end

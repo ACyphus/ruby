@@ -7,7 +7,9 @@ class ResistorColorTest < Minitest::Test
     <% cases["cases"].each do |sub_case| %>
       def test_<%= underscore(sub_case["description"]) %>
         <%= skip? %>
-        assert_equal <%= sub_case["expected"] %>, ResistorColor.color_code('<%= sub_case["input"]["color"] %>')
+        actual = ResistorColor.color_code('<%= sub_case["input"]["color"] %>')
+        expected = <%= sub_case["expected"] %>
+        assert_equal expected, actual
       end
       <% end %>
   <% else %>
