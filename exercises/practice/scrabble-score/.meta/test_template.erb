@@ -1,0 +1,13 @@
+require 'minitest/autorun'
+require_relative 'scrabble_score'
+
+class ScrabbleScoreTest < Minitest::Test
+<% json["cases"].each do |cases| %>
+    def test_<%= underscore(cases["description"]) %>
+        <%= skip? %>
+        actual = ScrabbleScore.score('<%= cases["input"]["word"] %>')
+        expected = <%= cases["expected"] %>
+        assert_equal expected, actual
+    end
+    <% end %>
+end
